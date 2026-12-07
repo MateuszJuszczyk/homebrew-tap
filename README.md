@@ -4,9 +4,18 @@ Private Homebrew tap for **PaneCord** (`macOS 26+`, Apple Silicon).
 
 ## Install (while private)
 
+Requires GitHub access to both private repositories (via `gh auth login` or `HOMEBREW_GITHUB_API_TOKEN`).
+
 ```sh
-brew tap MateuszJuszczyk/tap https://github.com/MateuszJuszczyk/homebrew-tap.git
-HOMEBREW_GITHUB_API_TOKEN="$(gh auth token)" brew install --cask MateuszJuszczyk/tap/panecord
+brew tap mateuszjuszczyk/tap https://github.com/MateuszJuszczyk/homebrew-tap.git
+brew trust mateuszjuszczyk/tap
+brew install --cask mateuszjuszczyk/tap/panecord
+```
+
+If you don't use GitHub CLI (`gh`), pass a token with `repo` scope:
+
+```sh
+HOMEBREW_GITHUB_API_TOKEN="<your-github-token>" brew install --cask mateuszjuszczyk/tap/panecord
 ```
 
 If macOS Gatekeeper blocks the ad-hoc signed build:
@@ -18,7 +27,7 @@ xattr -dr com.apple.quarantine /Applications/PaneCord.app
 ## Upgrade
 
 ```sh
-HOMEBREW_GITHUB_API_TOKEN="$(gh auth token)" brew upgrade --cask panecord
+brew upgrade --cask panecord
 ```
 
 ## Going public later
